@@ -1,0 +1,34 @@
+digraph Mimari {
+  rankdir=TB; newrank=true; compound=true;
+  graph [fontname="Helvetica", fontsize=13, pad=0.3, nodesep=0.35, ranksep=0.55, bgcolor="white"];
+  node  [fontname="Helvetica", fontsize=11, shape=box, style="rounded,filled", fillcolor="#D9E6F5", color="#1F4E79", fontcolor="#0B2545", margin="0.18,0.08"];
+  edge  [fontname="Helvetica", fontsize=10, color="#3C6E71", fontcolor="#3C6E71", arrowsize=0.8];
+
+  subgraph cluster_ui { label=":ui  —  Jetpack Compose (yalnızca UiState'i çizer)"; style="rounded,filled"; fillcolor="#F7F9FC"; color="#9DB2CC";
+    { rank=same; E1 [label="Simülatör\nEkranı"]; E2 [label="İz Analizi\nEkranı"]; E3 [label="Otomatlar\nEkranı"]; }
+  }
+  subgraph cluster_pr { label=":presentation  —  ViewModel + UiState (iş kuralı yok)"; style="rounded,filled"; fillcolor="#F7F9FC"; color="#9DB2CC";
+    { rank=same; V1 [label="SimulatorViewModel"]; V2 [label="IzAnalizViewModel"]; V3 [label="OtomatViewModel"]; }
+  }
+  subgraph cluster_do { label=":domain  —  saf Kotlin, Android bağımlılığı yok"; style="rounded,filled"; fillcolor="#FBF8F2"; color="#C9B99A";
+    subgraph cluster_uc { label="usecase  —  TÜM iş mantığı (if / else / when) burada"; style="rounded,filled"; fillcolor="#FFFFFF"; color="#C9B99A";
+      { rank=same;
+        U1 [label="OlayIsle"]; U2 [label="OturumuSifirla"]; U3 [label="GuvenliOlaylari\nHesapla"];
+        U4 [label="IzDenetle"]; U5 [label="BilesimRaporu"]; U6 [label="DuzgunIfade\nDenkligi"]; U7 [label="GecikmeOlc"]; }
+    }
+    subgraph cluster_po { label="politika"; style="rounded,filled"; fillcolor="#FFFFFF"; color="#C9B99A";
+      { rank=same;
+        P1 [label="PolitikaTanimlari\nP1…P5: DFA + düzgün ifade"]; P2 [label="BirlesikOtomat\nçarpım + Hopcroft"]; P3 [label="OturumDenetleyicisi\nüç değerli karar"]; }
+    }
+    subgraph cluster_ot { label="otomat"; style="rounded,filled"; fillcolor="#FFFFFF"; color="#C9B99A";
+      { rank=same;
+        O1 [label="Dfa"]; O2 [label="CarpimOtomati"]; O3 [label="HopcroftMinimizasyon"]; O4 [label="DuzgunIfade\nThompson + altküme"]; }
+    }
+  }
+
+  E1 -> V1 [label="olay / sıfırla"]; E2 -> V2 [label="iz metni"]; E3 -> V3 [label="gecikmeyi ölç"];
+  V1 -> E1 [style=dashed, label="UiState"]; V2 -> E2 [style=dashed]; V3 -> E3 [style=dashed];
+  V1 -> U1; V1 -> U2; V1 -> U3; V2 -> U4; V3 -> U5; V3 -> U6; V3 -> U7;
+  U1 -> P3; U2 -> P3; U3 -> P1; U4 -> P2; U5 -> P2; U6 -> P1; U7 -> P2;
+  P1 -> O1; P2 -> O2; P2 -> O3; P3 -> O1; P1 -> O4;
+}
