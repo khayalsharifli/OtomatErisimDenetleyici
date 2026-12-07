@@ -116,4 +116,17 @@ class DomainTest {
             assertEquals("iz=$iz konum=${adim.konum}", beklenen, adim.birlesikKarar)
         }
     }
+
+    @Test
+    fun `gecikme olcumu cokmeden calisir ve izler gecerlidir`() {
+        // Regresyon: canlı halefi olmayan bir duruma ulaşan yürüyüş Random.nextInt(0) ile çöküyordu.
+        val izler = com.khayalsharifli.erisimdenetleyici.domain.usecase.GecerliIzUretici(birlesik).uret(500, 40)
+        val dfa = birlesik.minimum
+        izler.forEach { iz ->
+            var q = dfa.baslangic
+            iz.forEach { o -> q = dfa.adim(q, o); assertTrue(!dfa.oluMu(q)) }
+        }
+        val olcum = com.khayalsharifli.erisimdenetleyici.domain.usecase.GecikmeOlcUseCase(birlesik)(izSayisi = 50, izUzunlugu = 40, tekrar = 1)
+        assertTrue(olcum.olaySayisi > 0)
+    }
 }

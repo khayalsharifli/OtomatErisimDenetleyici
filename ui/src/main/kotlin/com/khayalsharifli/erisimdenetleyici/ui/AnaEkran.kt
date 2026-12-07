@@ -1,6 +1,8 @@
 package com.khayalsharifli.erisimdenetleyici.ui
 
+import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.padding
+import androidx.compose.ui.unit.dp
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.AccountTree
 import androidx.compose.material.icons.filled.ListAlt
@@ -62,7 +64,7 @@ fun AnaEkran(
             )
         },
         bottomBar = {
-            NavigationBar {
+            NavigationBar(containerColor = MaterialTheme.colorScheme.surface, tonalElevation = 0.dp) {
                 Sekme.entries.forEach { sekme ->
                     val secili = mevcutRota?.hierarchy?.any { it.route == sekme.rota } == true
                     NavigationBarItem(
@@ -82,9 +84,9 @@ fun AnaEkran(
         }
     ) { icPadding ->
         NavHost(
+            modifier = Modifier.padding(icPadding).background(MaterialTheme.colorScheme.background),
             navController = navController,
-            startDestination = Sekme.SIMULATOR.rota,
-            modifier = Modifier.padding(icPadding)
+            startDestination = Sekme.SIMULATOR.rota
         ) {
             composable(Sekme.SIMULATOR.rota) { SimulatorEkrani(simulatorViewModel) }
             composable(Sekme.IZ_ANALIZ.rota) { IzAnalizEkrani(izAnalizViewModel) }

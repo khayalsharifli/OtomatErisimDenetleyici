@@ -21,9 +21,11 @@ private val AcikRenkler = lightColorScheme(
     onPrimaryContainer = Color(0xFF0B2545),
     secondary = Color(0xFF3C6E71),
     secondaryContainer = Color(0xFFD5EAEA),
-    surface = Color(0xFFFAFAFC),
+    surface = Color.White,
     surfaceVariant = Color(0xFFEEF1F6),
-    background = Color(0xFFF4F6FA),
+    surfaceContainer = Color.White,
+    background = Color(0xFFF1F4F9),
+    outlineVariant = Color(0xFFD5DBE5),
     error = KararRenkleri.ihlal
 )
 

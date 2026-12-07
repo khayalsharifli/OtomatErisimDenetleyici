@@ -83,6 +83,8 @@ OtomatErisimDenetleyici/
 
 ## 📱 Ekranlar
 
+![Ekranlar](docs/ekranlar.png)
+
 | Simülatör | İz Analizi | Otomatlar |
 |---|---|---|
 | Olay düğmelerine basarak canlı bir oturum oluşturulur. Beş politika DFA'sı ve minimize birleşik otomat eş zamanlı ilerler; karar (KABUL / BEKLEMEDE / İHLAL), ihlal eden politika, konum ve düzeltici tepki anında gösterilir. Mevcut durumda ihlal üretecek olaylar kırmızı işaretlenir. | Bir olay günlüğü yapıştırılır veya örnek izlerden biri seçilir; her adım için beş otomatın durumu ve birleşik karar tablo hâlinde listelenir. | Politikaların DFA özetleri ve düzgün ifadeleri; düzgün ifade → NFA → DFA → minimum DFA zinciri ve denklik sonuçları; çarpım otomatının büyümesi ve Hopcroft'un etkisi; cihaz üstünde olay başına gecikme ölçümü. |

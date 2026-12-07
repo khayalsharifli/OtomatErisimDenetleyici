@@ -242,8 +242,10 @@ class GecerliIzUretici(private val birlesik: BirlesikOtomat, tohum: Long = 42L) 
         return List(adet) {
             val iz = ArrayList<Olay>(uzunluk)
             var q = dfa.baslangic
-            repeat(uzunluk) {
+            for (adim in 0 until uzunluk) {
                 val adaylar = Olay.entries.filter { o -> !dfa.oluMu(dfa.adim(q, o)) }
+                // Canlı bir halefi olmayan duruma (ör. sonlandırılmış oturum) ulaşıldıysa iz burada biter.
+                if (adaylar.isEmpty()) break
                 val secim = adaylar[rastgele.nextInt(adaylar.size)]
                 iz.add(secim); q = dfa.adim(q, secim)
             }
